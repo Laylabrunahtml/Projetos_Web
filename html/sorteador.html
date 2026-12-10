@@ -4,15 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorteador</title>
-    <script src="../js/script_sorteador.js"></script>
+    <script src="../js/script_sorteador.js" defer></script>
+    <link rel="stylesheet" href="../css/stilo_sorteador.css">
 </head>
 <body>
-    <h1>Sorteadr</h1>
+    <h1>Sorteador</h1>
     <form>
-        Número Inicial:<input type="text" id="num_inicial"><br><br>
-        Número Final:<input type="text" id="num_Final"><br><br>
-        <button id="Sortear"> sortear </button>
+        Número inicial: <input type="number" id="num_inicial"><br><br>
+        Número Final: <input type="number" id="num_final"><br><br>
+        <input type="submit" value="Sortear" onclick="sortear()">
     </form>
-
+    <br><br>
+    <h2 id="sorteado"></h2>
+    <footer>
+    <p>&copy; 2026 Sorteador - Esta página contém direitos autorais. Todos os direitos reservados.</p>
+    </footer>
 </body>
 </html>
