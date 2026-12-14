@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Vagas de Estacionamento</title>
+  <link rel="stylesheet" href="../CSS/estilo_SDVE.css" />
+  <script src="../JS/script.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topo">
+      <h1>Sistema de Vagas de Estacionamento</h1>
+      <p class="subtitulo">Controle de vagas, veículos guardados e valores obtidos</p>
+    </header>
+
+    <section class="resumo-grid" aria-label="Resumo do estacionamento">
+      <div class="resumo-card">
+        <span class="resumo-label">Vagas Disponíveis</span>
+        <strong id="vagas-disponiveis" class="resumo-valor">20</strong>
+      </div>
+      <div class="resumo-card">
+        <span class="resumo-label">Veículos Guardados</span>
+        <strong id="veiculos-guardados" class="resumo-valor">0</strong>
+      </div>
+      <div class="resumo-card destaque">
+        <span class="resumo-label">Valores Obtidos</span>
+        <strong id="valores-obtidos" class="resumo-valor">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <section class="tabela-precos" aria-label="Tabela de preços">
+      <h2>Tabela de Cobrança</h2>
+      <div class="precos-lista">
+        <div class="preco-item">
+          <strong>Carro</strong>
+          <span>Até 2h: R$ 12,00 | Hora extra: +R$ 3,00/h</span>
+        </div>
+        <div class="preco-item">
+          <strong>Moto</strong>
+          <span>Até 2h: R$ 7,00 | Hora extra: +R$ 2,00/h</span>
+        </div>
+        <div class="preco-item">
+          <strong>Caminhão</strong>
+          <span>Até 2h: R$ 25,00 | Hora extra: +R$ 5,00/h</span>
+        </div>
+      </div>
+    </section>
+
+    <form id="form-entrada" class="formulario">
+      <div class="campo">
+        <label for="input-placa">Placa ou Identificação</label>
+        <input
+          type="text"
+          id="input-placa"
+          placeholder="Ex.: ABC-1D23 ou Vaga 01"
+          maxlength="15"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label for="select-tipo">Tipo de Veículo</label>
+        <select id="select-tipo">
+          <option value="carro">Carro</option>
+          <option value="moto">Moto</option>
+          <option value="caminhao">Caminhão</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="input-horas">Tempo (horas)</label>
+        <input
+          type="number"
+          id="input-horas"
+          min="0.5"
+          step="0.5"
+          value="2"
+          required
+        />
+      </div>
+
+      <button type="submit" id="btn-registrar">Registrar Entrada</button>
+    </form>
+
+    <section class="patio-secao">
+      <div class="patio-cabecalho">
+        <h2>Veículos no Pátio</h2>
+        <span id="contador-vagas-texto">Total de vagas: 20</span>
+      </div>
+      <div id="lista-veiculos" class="lista-veiculos" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
