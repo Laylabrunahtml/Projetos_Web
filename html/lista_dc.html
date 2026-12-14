@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Compras</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="card-header">
+      <span class="heart-badge" aria-hidden="true">♥</span>
+      <h1>Lista de Compras</h1>
+      <p class="subtitle">Organize seus itens por categoria</p>
+    </header>
+
+    <form id="form-item" class="form-box">
+      <div class="campo">
+        <label for="produto-input">Produto</label>
+        <input
+          type="text"
+          id="produto-input"
+          placeholder="Digite um item (ex: Maçã, Sabão...)"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label for="categoria-select">Categoria</label>
+        <select id="categoria-select">
+          <option value="Limpeza">Limpeza</option>
+          <option value="Frutas">Frutas</option>
+          <option value="Mercearia">Mercearia</option>
+          <option value="Congelados">Congelados</option>
+          <option value="Padaria">Padaria</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-adicionar">Adicionar</button>
+    </form>
+
+    <section id="categorias-container" class="categorias-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="../JS/script_lista.js"></script>
+</body>
+</html>
