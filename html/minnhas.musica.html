@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados básicos e autoria da página -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Layla">
+  <title>Universo Sonoro — Curadoria Musical</title>
+
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE CORES (Vinho, Roxo, Azul, Branco e Preto)
+       ========================================================================== */
+    :root {
+      --bg-black: #0B0D12;
+      --bg-surface: #151424;
+      --wine-dark: #4A1525;
+      --wine-main: #7A1C38;
+      --wine-bright: #A6264B;
+      --purple-deep: #2D1854;
+      --purple-main: #6D28D9;
+      --purple-glow: #C084FC;
+      --blue-deep: #152A4A;
+      --blue-accent: #2E6FBF;
+      --blue-glow: #58A6FF;
+      --text-white: #F8FAFC;
+      --text-soft: #CBD5E1;
+    }
+
+    /* ==========================================================================
+       2. RESET E ESTILOS GERAIS
+       ========================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       3. CABEÇALHO (TÍTULO E DESCRIÇÃO INICIAL)
+       ========================================================================== */
+    header {
+      background: linear-gradient(180deg, rgba(122, 28, 56, 0.36) 0%, rgba(109, 40, 217, 0.25) 48%, rgba(21, 42, 74, 0.22) 75%, rgba(11, 13, 18, 0) 100%);
+      padding: 3.5rem 1.5rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(192, 132, 252, 0.24);
+    }
+
+    header span.tag {
+      display: inline-block;
+      background-color: rgba(109, 40, 217, 0.28);
+      color: var(--text-white);
+      border: 1px solid var(--purple-glow);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--text-white), var(--purple-glow), var(--blue-glow), var(--wine-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.6rem;
+    }
+
+    header p {
+      color: var(--text-soft);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       4. BARRA DE FILTROS POR ARTISTA
+       ========================================================================== */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 2rem 1rem 1rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-surface);
+      color: var(--text-white);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--purple-glow);
+      background-color: var(--purple-deep);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--wine-main), var(--purple-main), var(--blue-accent));
+      color: var(--text-white);
+      border-color: var(--purple-glow);
+      box-shadow: 0 6px 20px rgba(109, 40, 217, 0.38);
+    }
+
+    /* ==========================================================================
+       5. GRADE PRINCIPAL E CARTÕES DOS ARTISTAS
+       ========================================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .artist-card {
+      background-color: var(--bg-surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.26);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .artist-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple-glow);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .artist-card.hidden {
+      display: none;
+    }
+
+    /* Banner superior de cada artista */
+    .artist-media {
+      position: relative;
+      height: 190px;
+      background: linear-gradient(135deg, var(--wine-dark), var(--purple-deep), var(--blue-deep));
+      overflow: hidden;
+    }
+
+    .artist-media img.hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(108%) brightness(85%);
+      transition: transform 0.5s ease;
+    }
+
+    .artist-card:hover .artist-media img.hero-img {
+      transform: scale(1.05);
+    }
+
+    .media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 13, 18, 0.15) 0%, rgba(21, 20, 36, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.4rem 1.6rem 0.8rem;
+    }
+
+    .artist-badge {
+      align-self: flex-start;
+      background: linear-gradient(135deg, var(--wine-main), var(--purple-main));
+      color: var(--text-white);
+      border: 1px solid var(--purple-glow);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .media-overlay h2 {
+      font-size: 1.7rem;
+      color: var(--text-white);
+      line-height: 1.2;
+    }
+
+    /* Corpo de informações e lista de músicas */
+    .card-body {
+      padding: 1.2rem 1.6rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      flex: 1;
+    }
+
+    .bio-details {
+      background-color: rgba(11, 13, 18, 0.72);
+      border-left: 3px solid var(--purple-glow);
+      padding: 0.9rem 1rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .bio-details p strong {
+      color: var(--text-white);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--purple-glow);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .track-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: auto;
+    }
+
+    .track-link {
+      background-color: var(--bg-black);
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s ease;
+    }
+
+    .track-link:hover {
+      border-color: var(--purple-glow);
+      background-color: rgba(45, 24, 84, 0.45);
+      transform: translateX(3px);
+    }
+
+    .track-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-white);
+    }
+
+    .track-info span {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .open-pill {
+      background: linear-gradient(135deg, var(--wine-main), var(--purple-main));
+      border: 1px solid var(--purple-glow);
+      color: var(--text-white);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .track-link:hover .open-pill {
+      background: linear-gradient(135deg, var(--purple-main), var(--blue-accent));
+      border-color: var(--blue-glow);
+    }
+
+    /* ==========================================================================
+       6. RODAPÉ FINAL (DIREITOS RESERVADOS)
+       ========================================================================== */
+    .site-footer {
+      background-color: #07090D;
+      border-top: 1px solid rgba(192, 132, 252, 0.28);
+      text-align: center;
+      padding: 2rem 1.5rem 2.5rem;
+      margin-top: 3rem;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+
+    .site-footer strong {
+      color: var(--text-white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho principal do site -->
+  <header>
+    <span class="tag">Coleção Pessoal</span>
+    <h1>Universo Sonoro</h1>
+    <p>Clique em qualquer música para abrir diretamente no YouTube e ouvir sem bloqueios do player incorporado.</p>
+  </header>
+
+  <!-- Botões de filtro para mostrar todos ou apenas um artista -->
+  <nav class="filters">
+    <button class="filter-btn active" data-filter="all">Todos os Artistas</button>
+    <button class="filter-btn" data-filter="nbhd">The Neighbourhood</button>
+    <button class="filter-btn" data-filter="arctic">Arctic Monkeys</button>
+    <button class="filter-btn" data-filter="kate">Kate Bush</button>
+    <button class="filter-btn" data-filter="malcolm">Malcolm Todd</button>
+  </nav>
+
+  <!-- Conteúdo principal com os cartões de cada artista -->
+  <main class="container">
+
+    <!-- Cartão 1: The Neighbourhood -->
+    <article class="artist-card" data-artist="nbhd">
+      <div class="artist-media">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="Atmosfera The Neighbourhood">
+        <div class="media-overlay">
+          <span class="artist-badge">Alt-R&B / Indie Rock</span>
+          <h2>The Neighbourhood</h2>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- Informações e álbuns de The Neighbourhood -->
+        <div class="bio-details">
+          <p><strong>Origem e som:</strong> Banda formada em Newbury Park, Califórnia (2011), liderada por Jesse Rutherford, unindo indie rock, R&B e batidas eletrônicas.</p>
+          <p><strong>Álbuns:</strong> <em>I Love You.</em> (2013), <em>Wiped Out!</em> (2015), <em>Hard to Imagine the Neighbourhood Ever Changing</em> (2018), <em>Chip Chrome & the Mono-Tones</em> (2020) e <em>Ultrasound</em> (2025).</p>
+        </div>
+
+        <!-- Lista de músicas de The Neighbourhood -->
+        <div>
+          <div class="section-label">Ouvir Músicas</div>
+          <ul class="track-list">
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=The+Neighbourhood+Sweater+Weather+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Sweater Weather</strong>
+                  <span>The Neighbourhood • I Love You.</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=The+Neighbourhood+Daddy+Issues+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Daddy Issues</strong>
+                  <span>The Neighbourhood • Wiped Out!</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=The+Neighbourhood+Softcore+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Softcore</strong>
+                  <span>The Neighbourhood • Hard To Imagine</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cartão 2: Arctic Monkeys -->
+    <article class="artist-card" data-artist="arctic">
+      <div class="artist-media">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80" alt="Atmosfera Arctic Monkeys">
+        <div class="media-overlay">
+          <span class="artist-badge">Indie Rock / Lounge Pop</span>
+          <h2>Arctic Monkeys</h2>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- Informações e álbuns de Arctic Monkeys -->
+        <div class="bio-details">
+          <p><strong>Origem e som:</strong> Banda formada em Sheffield, Inglaterra (2002), com Alex Turner nos vocais e guitarra, reconhecida por sua evolução do indie rock para arranjos mais densos e teatrais.</p>
+          <p><strong>Álbuns:</strong> <em>Whatever People Say I Am...</em> (2006), <em>Favourite Worst Nightmare</em> (2007), <em>Humbug</em> (2009), <em>Suck It and See</em> (2011), <em>AM</em> (2013), <em>Tranquility Base</em> (2018) e <em>The Car</em> (2022).</p>
+        </div>
+
+        <!-- Lista de músicas de Arctic Monkeys -->
+        <div>
+          <div class="section-label">Ouvir Músicas</div>
+          <ul class="track-list">
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Arctic+Monkeys+505+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>505</strong>
+                  <span>Arctic Monkeys • Favourite Worst Nightmare</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Arctic+Monkeys+Do+I+Wanna+Know+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Do I Wanna Know?</strong>
+                  <span>Arctic Monkeys • AM</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Arctic+Monkeys+There+d+Better+Be+A+Mirrorball+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>There’d Better Be A Mirrorball</strong>
+                  <span>Arctic Monkeys • The Car</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cartão 3: Kate Bush -->
+    <article class="artist-card" data-artist="kate">
+      <div class="artist-media">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=900&q=80" alt="Atmosfera Kate Bush">
+        <div class="media-overlay">
+          <span class="artist-badge">Art Pop / Experimental</span>
+          <h2>Kate Bush</h2>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- Informações e álbuns de Kate Bush -->
+        <div class="bio-details">
+          <p><strong>Origem e som:</strong> Cantora, compositora e produtora inglesa (nascida em 1958), referência do art pop marcada por alcance vocal expressivo, narrativas poéticas e uso criativo de sintetizadores.</p>
+          <p><strong>Álbuns:</strong> <em>The Kick Inside</em> (1978), <em>Lionheart</em> (1978), <em>Never for Ever</em> (1980), <em>The Dreaming</em> (1982), <em>Hounds of Love</em> (1985), <em>Aerial</em> (2005) e <em>50 Words for Snow</em> (2011).</p>
+        </div>
+
+        <!-- Lista de músicas de Kate Bush -->
+        <div>
+          <div class="section-label">Ouvir Músicas</div>
+          <ul class="track-list">
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Kate+Bush+Running+Up+That+Hill+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Running Up That Hill</strong>
+                  <span>Kate Bush • Hounds of Love</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Kate+Bush+Wuthering+Heights+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Wuthering Heights</strong>
+                  <span>Kate Bush • The Kick Inside</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Kate+Bush+Babooshka+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Babooshka</strong>
+                  <span>Kate Bush • Never for Ever</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cartão 4: Malcolm Todd -->
+    <article class="artist-card" data-artist="malcolm">
+      <div class="artist-media">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80" alt="Atmosfera Malcolm Todd">
+        <div class="media-overlay">
+          <span class="artist-badge">Bedroom Pop / Alt-R&B</span>
+          <h2>Malcolm Todd</h2>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- Informações e álbuns de Malcolm Todd -->
+        <div class="bio-details">
+          <p><strong>Origem e som:</strong> Cantor e compositor de Los Angeles que mistura indie pop, R&B alternativo, grooves de baixo e guitarras com estética descontraída.</p>
+          <p><strong>Álbuns e projetos:</strong> <em>Sweet Boy</em> (2024), <em>Malcolm Todd</em> (2025), <em>Malcolm Todd (still)</em> (2025) e <em>Do That Again</em> (2026).</p>
+        </div>
+
+        <!-- Lista de músicas de Malcolm Todd -->
+        <div>
+          <div class="section-label">Ouvir Músicas</div>
+          <ul class="track-list">
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Malcolm+Todd+Art+House+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Art House</strong>
+                  <span>Malcolm Todd • Sweet Boy</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Malcolm+Todd+Roommates+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Roommates</strong>
+                  <span>Malcolm Todd • Sweet Boy</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+            <li>
+              <a class="track-link" href="https://www.youtube.com/results?search_query=Malcolm+Todd+Chest+Pain+I+Love+official" target="_blank" rel="noopener noreferrer">
+                <div class="track-info">
+                  <strong>Chest Pain (I Love)</strong>
+                  <span>Malcolm Todd • Single</span>
+                </div>
+                <span class="open-pill">Ouvir ▶</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Rodapé no fim da página com os direitos reservados à Layla -->
+  <footer class="site-footer">
+    <p>© 2026 <strong>Layla</strong>. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Lógica de filtro: exibe todos os cartões ou apenas o artista selecionado
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const artistCards = document.querySelectorAll('.artist-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-filter');
+        artistCards.forEach(card => {
+          if (selected === 'all' || card.getAttribute('data-artist') === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Oculta automaticamente qualquer imagem caso o link externo falhe
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function() {
+        this.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
