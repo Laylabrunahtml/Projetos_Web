@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sistema de Vagas de Estacionamento</title>
   <link rel="stylesheet" href="../CSS/estilo_SDVE.css" />
-  <script src="../JS/script.js"></script>
 </head>
 <body>
   <main class="container">
@@ -14,7 +13,7 @@
       <p class="subtitulo">Controle de vagas, veículos guardados e valores obtidos</p>
     </header>
 
-    <section class="resumo-grid" aria-label="Resumo do estacionamento">
+    <section class="resumo-grid" aria-label="Resumo geral do estacionamento">
       <div class="resumo-card">
         <span class="resumo-label">Vagas Disponíveis</span>
         <strong id="vagas-disponiveis" class="resumo-valor">20</strong>
@@ -26,6 +25,28 @@
       <div class="resumo-card destaque">
         <span class="resumo-label">Valores Obtidos</span>
         <strong id="valores-obtidos" class="resumo-valor">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <section class="resumo-estacionamento" aria-label="Resumo do estacionamento por veículo">
+      <h2>Resumo do Estacionamento</h2>
+      <div class="resumo-detalhes">
+        <div class="resumo-tipo">
+          <span>Carros no pátio</span>
+          <strong id="qtd-carros">0</strong>
+        </div>
+        <div class="resumo-tipo">
+          <span>Motos no pátio</span>
+          <strong id="qtd-motos">0</strong>
+        </div>
+        <div class="resumo-tipo">
+          <span>Caminhões no pátio</span>
+          <strong id="qtd-caminhoes">0</strong>
+        </div>
+        <div class="resumo-tipo">
+          <span>Atendimentos concluídos</span>
+          <strong id="qtd-concluidos">0</strong>
+        </div>
       </div>
     </section>
 
@@ -91,5 +112,6 @@
       <div id="lista-veiculos" class="lista-veiculos" aria-live="polite"></div>
     </section>
   </main>
+  <script src="../JS/script.js"></script>
 </body>
 </html>

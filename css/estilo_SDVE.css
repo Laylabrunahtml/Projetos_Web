@@ -56,7 +56,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .resumo-card {
@@ -91,6 +91,46 @@ h1 {
   color: var(--coral-vivo);
 }
 
+/* Nova seção: Resumo do Estacionamento */
+.resumo-estacionamento {
+  background: #fdf2ef;
+  border: 1.5px solid var(--rose-escuro);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.resumo-estacionamento h2 {
+  font-size: 1rem;
+  color: var(--escuro-1);
+  margin-bottom: 12px;
+}
+
+.resumo-detalhes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.resumo-tipo {
+  background: var(--branco);
+  border: 1px solid var(--coral-claro);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--escuro-2);
+}
+.resumo-tipo strong {
+  font-size: 1.1rem;
+  color: var(--terracota);
+  background: #fbeae6;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
 .tabela-precos {
   background: #fff7f5;
   border: 1px dashed var(--terracota);
