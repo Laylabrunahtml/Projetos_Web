@@ -1,0 +1,606 @@
+/* ==========================================================================
+   1. IMPORTAÇÃO DE FONTES PIXEL ART (Google Fonts)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+/* ==========================================================================
+   2. VARIÁVEIS DE TEMA (Baseadas na paleta da imagem de referência)
+   ========================================================================== */
+:root {
+  /* Paleta da Floresta Noturna */
+  --bg-noite-profunda: #0b091e;
+  --bg-roxo-floresta: #1b113a;
+  --bg-painel-translucido: rgba(16, 12, 42, 0.88);
+  --azul-magico: #29b6f6;
+  --azul-ciano-claro: #72f1ff;
+  --roxo-neon: #8c52ff;
+
+  /* Paleta da Fogueira e Destaques */
+  --fogo-laranja: #ff6d00;
+  --fogo-amarelo: #ffd54f;
+  --ouro-borda: #e6a132;
+  --ouro-sombra: #7a4419;
+
+  /* Paleta da Máquina de Sorteio (Metal & Pedra Retrô) */
+  --maquina-metal-claro: #9ea4b8;
+  --maquina-metal-medio: #63687d;
+  --maquina-metal-escuro: #323545;
+  --visor-fundo: #12131a;
+  --visor-numero: #ffca28;
+
+  /* Textos */
+  --texto-branco: #f4f6ff;
+  --texto-amarelo: #ffe066;
+  --texto-ciano: #64dfdf;
+
+  /* Tipografia */
+  --fonte-titulo: 'Press Start 2P', monospace;
+  --fonte-corpo: 'VT323', monospace;
+}
+
+/* ==========================================================================
+   3. RESET E FUNDO PRINCIPAL (AMBIENTAÇÃO DA FLORESTA)
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  image-rendering: pixelated; /* Mantém nitidez de pixel art */
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  font-family: var(--fonte-corpo);
+  color: var(--texto-branco);
+  background-color: var(--bg-noite-profunda);
+  /* Substitua o caminho abaixo pelo arquivo da sua imagem da floresta */
+  background-image: 
+    radial-gradient(circle at 65% 75%, rgba(255, 109, 0, 0.22) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(11, 9, 30, 0.35), rgba(11, 9, 30, 0.75)),
+    url('../img/fundo-floresta.png');
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Efeito de luz pulsante da fogueira e vaga-lumes no cenário */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 62% 78%, rgba(255, 145, 0, 0.25), transparent 50%);
+  animation: pulsarFogueira 3.2s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+/* Partículas mágicas flutuantes (brilhos na floresta) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, var(--azul-ciano-claro), transparent),
+    radial-gradient(2px 2px at 75% 25%, var(--fogo-amarelo), transparent),
+    radial-gradient(2px 2px at 45% 65%, var(--roxo-neon), transparent),
+    radial-gradient(2px 2px at 85% 55%, var(--azul-ciano-claro), transparent);
+  background-size: 250px 250px;
+  animation: flutuarBrilhos 8s linear infinite;
+  opacity: 0.7;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   4. CONTAINER PRINCIPAL (TELA DE VIDEOGAME RETRÔ)
+   ========================================================================== */
+main,
+.container-jogo,
+#game-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  background: var(--bg-painel-translucido);
+  backdrop-filter: blur(4px);
+  padding: 28px 24px;
+  /* Borda dupla pixelada estilo console 16-bit */
+  border: 4px solid var(--azul-magico);
+  box-shadow:
+    0 0 0 4px var(--bg-noite-profunda),
+    0 0 0 8px var(--roxo-neon),
+    0 16px 40px rgba(0, 0, 0, 0.85),
+    inset 0 0 24px rgba(41, 182, 246, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ==========================================================================
+   5. TIPOGRAFIA E TÍTULOS (ESTILO "PRESS START")
+   ========================================================================== */
+h1, .titulo-principal {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.15rem, 3.2vw, 1.75rem);
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  /* Degradê inspirado no "PRESS START" da referência */
+  background: linear-gradient(90deg, var(--texto-amarelo) 0%, #ffffff 50%, var(--azul-ciano-claro) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(3px 3px 0px #12092b) drop-shadow(0 0 10px rgba(114, 241, 255, 0.4));
+}
+
+h2, h3, .subtitulo-secao {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(0.8rem, 2.2vw, 1rem);
+  color: var(--texto-amarelo);
+  text-shadow: 2px 2px 0px #000;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+p, .subtitulo, label, span {
+  font-family: var(--fonte-corpo);
+  font-size: clamp(1.25rem, 2.8vw, 1.5rem);
+  line-height: 1.35;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.9);
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--texto-ciano);
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   6. BARRA DE STATUS: VIDAS E AJUDAS (ÍCONES PIXELADOS)
+   ========================================================================== */
+.barra-status,
+.status-bar,
+#info-jogo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(11, 9, 30, 0.9);
+  border: 3px solid var(--roxo-neon);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 12px rgba(140, 82, 255, 0.3);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fonte-titulo);
+  font-size: 0.75rem;
+  color: var(--texto-branco);
+}
+
+/* Ícone de Coração Pixelado via CSS puro (caso não use img/svg) */
+.icone-vida {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: #ff2a55;
+  box-shadow: 
+    -3px -3px 0 #ff2a55,
+    3px -3px 0 #ff2a55,
+    0 3px 0 #ff2a55,
+    0 0 8px rgba(255, 42, 85, 0.8);
+  margin: 0 4px;
+  animation: batimentoVida 1.4s infinite;
+}
+
+.icone-vida.perdida {
+  background-color: #3a3552;
+  box-shadow: -3px -3px 0 #3a3552, 3px -3px 0 #3a3552, 0 3px 0 #3a3552;
+  animation: none;
+  opacity: 0.5;
+}
+
+/* Ícone de Cristal/Poção de Ajuda */
+.icone-ajuda {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background: var(--azul-ciano-claro);
+  border: 2px solid #ffffff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--azul-magico);
+}
+
+/* ==========================================================================
+   7. ÁREA DA MÁQUINA DE SORTEIO RETRÔ (INSPIRADA NA REFERÊNCIA 2)
+   ========================================================================== */
+.maquina-sorteio,
+#painel-sorteio,
+.slot-machine {
+  position: relative;
+  background: linear-gradient(180deg, var(--maquina-metal-claro) 0%, var(--maquina-metal-medio) 50%, var(--maquina-metal-escuro) 100%);
+  border: 4px solid #1e202b;
+  box-shadow:
+    inset 4px 4px 0px #cfd5e6,
+    inset -4px -4px 0px #252736,
+    0 8px 0 #12131c,
+    0 0 22px rgba(140, 82, 255, 0.45);
+  padding: 18px 16px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+/* Topo estilo placar "BET / SORTEIO" da referência */
+.maquina-topo {
+  display: inline-block;
+  background: #14151f;
+  color: var(--visor-numero);
+  font-family: var(--fonte-titulo);
+  font-size: 0.65rem;
+  padding: 6px 14px;
+  border: 3px solid #3c4054;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Visor digital onde os números giram */
+.visor-numeros,
+#numero-sorteado-display,
+.display-roleta {
+  background-color: var(--visor-fundo);
+  border: 4px solid #262938;
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.95),
+    0 0 12px rgba(255, 202, 40, 0.35);
+  padding: 18px 12px;
+  margin: 0 auto 12px;
+  max-width: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linhas de varredura CRT dentro do visor */
+.visor-numeros::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.35) 4px
+  );
+  pointer-events: none;
+}
+
+.numero-roleta,
+#visor-valor {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--visor-numero);
+  text-shadow:
+    0 0 8px rgba(255, 202, 40, 0.8),
+    3px 3px 0px #5c3200;
+  letter-spacing: 6px;
+  display: inline-block;
+}
+
+/* Classe ativada via JS durante a animação de sorteio */
+.sorteando .numero-roleta,
+.animando-sorteio {
+  animation: girarNumeros 0.12s infinite alternate;
+  color: var(--azul-ciano-claro);
+  text-shadow: 0 0 12px var(--azul-magico), 0 0 20px var(--roxo-neon);
+}
+
+/* ==========================================================================
+   8. INPUT DE PALPITE E SELETOR DE DIFICULDADE
+   ========================================================================== */
+.grupo-controles,
+.area-palpite,
+.selecao-dificuldade {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  color: var(--texto-amarelo);
+  background-color: #0d0b24;
+  border: 3px solid var(--azul-magico);
+  padding: 12px 14px;
+  text-align: center;
+  outline: none;
+  box-shadow: inset 3px 3px 0px #050412;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  max-width: 220px;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--fogo-amarelo);
+  box-shadow:
+    inset 3px 3px 0px #050412,
+    0 0 14px rgba(255, 213, 79, 0.55);
+}
+
+/* Remove setas padrão feias do input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ==========================================================================
+   9. BOTÕES ESTILO ARCADE / VIDEOGAME RETRÔ
+   ========================================================================== */
+button,
+.btn {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: #2c2466;
+  border: 3px solid #ffffff;
+  padding: 12px 18px;
+  cursor: pointer;
+  position: relative;
+  text-shadow: 2px 2px 0px #000000;
+  box-shadow:
+    0 5px 0 #140f36,
+    0 8px 14px rgba(0, 0, 0, 0.6);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.2s;
+}
+
+button:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  background-color: #3f348f;
+  border-color: var(--texto-amarelo);
+  color: var(--texto-amarelo);
+  box-shadow:
+    0 5px 0 #140f36,
+    0 0 15px rgba(114, 241, 255, 0.5);
+}
+
+/* Efeito físico de pressionar botão de fliperama */
+button:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #140f36;
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(70%);
+}
+
+/* Botão PLAY / CONFIRMAR (Verde/Laranja vibrante estilo botão "GO!" da máquina) */
+#btn-play,
+#btn-iniciar,
+#btn-chutar,
+#btn-palpite,
+.btn-primario {
+  background: linear-gradient(180deg, #43d957 0%, #1e8e3e 100%);
+  border-color: #d7ffd9;
+  box-shadow:
+    0 5px 0 #0d4a1e,
+    0 0 14px rgba(67, 217, 87, 0.45);
+}
+
+#btn-play:hover:not(:disabled),
+#btn-chutar:hover:not(:disabled),
+.btn-primario:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5ef272 0%, #27a84c 100%);
+  color: #ffffff;
+}
+
+/* Botões de Dificuldade Ativa */
+.btn-dificuldade.ativo,
+.btn-dificuldade.selected {
+  background: linear-gradient(180deg, var(--fogo-laranja) 0%, #b83b00 100%);
+  border-color: var(--fogo-amarelo);
+  color: var(--fogo-amarelo);
+  box-shadow: 0 5px 0 #591c00, 0 0 15px rgba(255, 109, 0, 0.6);
+}
+
+/* Botões de Ajuda (Par/Ímpar, Maior/Menor) */
+.btn-ajuda,
+#btn-ajuda-par,
+#btn-ajuda-maior {
+  background: linear-gradient(180deg, #6a35d9 0%, #411b94 100%);
+  border-color: var(--azul-ciano-claro);
+  box-shadow: 0 5px 0 #210b52;
+}
+
+/* Botão Reiniciar */
+#btn-reiniciar,
+.btn-reiniciar {
+  background: linear-gradient(180deg, #e53935 0%, #991b1b 100%);
+  border-color: #ffcdd2;
+  box-shadow: 0 5px 0 #570c0c;
+}
+
+/* ==========================================================================
+   10. CAIXA DE MENSAGENS E DIÁLOGO (INSPIRADA NA REFERÊNCIA 4 - RPG 16-BIT)
+   ========================================================================== */
+.caixa-mensagem,
+#mensagem,
+#feedback,
+.dialog-box {
+  margin-top: 20px;
+  padding: 16px 20px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--fonte-corpo);
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  color: #fff8e7;
+  /* Visual da caixa de diálogo RPG dourada/marrom da imagem de referência */
+  background: linear-gradient(180deg, #4a3525 0%, #2b1d14 100%);
+  border: 4px solid var(--ouro-borda);
+  box-shadow:
+    inset 0 0 0 3px var(--ouro-sombra),
+    0 6px 16px rgba(0, 0, 0, 0.75);
+  transition: all 0.25s ease;
+}
+
+/* Estado de Vitória / Acerto */
+.mensagem-acerto,
+.acertou {
+  background: linear-gradient(180deg, #1b4d2e 0%, #0d2b18 100%);
+  border-color: #69f0ae;
+  color: #b9f6ca;
+  animation: celebrarAcerto 0.6s ease;
+}
+
+/* Estado de Erro / Suspense */
+.mensagem-erro,
+.errou {
+  background: linear-gradient(180deg, #521924 0%, #2e0b12 100%);
+  border-color: #ff5252;
+  color: #ffcdd2;
+  animation: tremerErro 0.4s ease;
+}
+
+/* ==========================================================================
+   11. TRANSIÇÕES DE TELAS (TELA INICIAL <-> TELA DO JOGO)
+   ========================================================================== */
+.oculto,
+.hidden {
+  display: none !important;
+}
+
+.tela-ativa {
+  animation: surgirTela 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
+   12. KEYFRAMES E ANIMAÇÕES RETRÔ
+   ========================================================================== */
+@keyframes pulsarFogueira {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes flutuarBrilhos {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes girarNumeros {
+  0% {
+    transform: translateY(-3px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+@keyframes batimentoVida {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes tremerErro {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes celebrarAcerto {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.04); box-shadow: 0 0 28px rgba(105, 240, 174, 0.85); }
+  100% { transform: scale(1); }
+}
+
+@keyframes surgirTela {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   13. RESPONSIVIDADE (COMPUTADORES, TABLETS E CELULARES)
+   ========================================================================== */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    background-position: 60% bottom; /* Mantém a fogueira e o personagem visíveis no mobile */
+  }
+
+  main,
+  .container-jogo,
+  #game-container {
+    padding: 20px 14px;
+    border-width: 3px;
+  }
+
+  .barra-status,
+  .status-bar,
+  #info-jogo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .grupo-controles,
+  .area-palpite {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  input[type="number"],
+  button,
+  .btn {
+    width: 100%;
+    max-width: 100%;
+  }
+}

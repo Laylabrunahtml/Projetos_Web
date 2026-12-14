@@ -1,23 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jogo de Adivinhação</title>
-    <script src="../js/script_jogo.js"></script>
+    <link rel="stylesheet" href="../css/estilo_jogo.css" />
+    <script src="../js/script_jogo.js" defer></script>
 </head>
 <body>
+    <main class="container">
+        <h1>🎯 Jogo de Adivinhação</h1>
+        <p>Tente descobrir o número secreto!</p>
 
-    <h1>Jogo de Adivinhação</h1>
-    <form>
-        <h3>Escolha o Nível do Jogo</h3>
-        <select name="nivel" id="nivel">
-            <option value="facial"> Fácil </option>
-            <option value="medio"> Médio </option>
-            <option value="dificil"> Difícil</option>
-        </select>
-        </h3>
-        <input type="submit"> value="Play" onclick="Jogar()"></form>
-    </form>
+        <section id="inicio">
+            <h3>Escolha o nível do jogo</h3>
+
+            <select id="nivel">
+                <option value="facil">Fácil</option>
+                <option value="medio">Médio</option>
+                <option value="dificil">Difícil</option>
+            </select>
+
+            <button onclick="jogar()">PLAY</button>
+        </section>
+
+        <section id="jogo" style="display: none;">
+            <h2>Vamos jogar!</h2>
+
+            <div class="informacoes">
+                <p>❤️ Vidas: <span id="vidas"></span></p>
+                <p>💡 Ajudas: <span id="ajudas"></span></p>
+            </div>
+
+            <p id="mensagem">Descubra o número secreto!</p>
+
+            <div class="entrada">
+                <input type="number" id="palpite" placeholder="Digite seu número" />
+
+                <button onclick="verificar()">Adivinhar</button>
+            </div>
+
+            <h3>Escolha uma ajuda:</h3>
+
+            <button onclick="ajudaMaiorMenor()">Ajuda 1 - Maior ou Menor</button>
+
+            <button onclick="ajudaParImpar()">Ajuda 2 - Par ou Ímpar</button>
+
+            <div id="resultado"></div>
+
+            <button onclick="reiniciar()" id="btnReiniciar"> Jogar novamente </button>
+        </section>
+    </main>
 </body>
 </html>
